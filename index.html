@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UD10 - Quiz Cadute dall'Alto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 800px;
+            height: 550px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-size: 1.6em;
+            margin-bottom: 3px;
+        }
+
+        .header p {
+            font-size: 0.85em;
+        }
+
+        .progress-bar-container {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            flex-shrink: 0;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .progress-text {
+            font-size: 0.9em;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.4s ease;
+        }
+
+        .content {
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .intro-screen {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .intro-screen h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .intro-screen p {
+            font-size: 1em;
+            line-height: 1.6;
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        .instructions {
+            background: #e7f3ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px auto;
+            border-radius: 8px;
+            max-width: 650px;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .instructions ul {
+            list-style-position: inside;
+            line-height: 1.2;
+            font-size: 0.95em;
+        }
+
+        .question-screen {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .question-header {
+            margin-bottom: 15px;
+        }
+
+        
+
+        .question-text {
+            font-size: 1em;
+            color: #495057;
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+       .answers-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+        .answer-option {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .answer-option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .answer-option.selected {
+            background: #e7f3ff;
+            border-color: #667eea;
+            border-width: 3px;
+        }
+
+        .answer-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            border-width: 3px;
+        }
+
+        .answer-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            border-width: 3px;
+        }
+
+        .answer-option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .feedback-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .feedback-box.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .feedback-box.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-screen {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .results-screen h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 4em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .score-label {
+            font-size: 1.2em;
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Quiz: Cadute dall'Alto</h1>
+            <p>UD10 - Verifica le tue Conoscenze sulla Prevenzione</p>
+        </div>
+
+        <div class="progress-bar-container hidden" id="progressContainer">
+            <div class="progress-info">
+                <span class="progress-text" id="progressText">Domanda 1 di 5</span>
+                <span class="progress-text" id="scoreText">Punteggio: 0/5</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 20%"></div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div id="introScreen" class="intro-screen">
+                <h2>Test sulla Prevenzione delle Cadute dall'Alto</h2>
+                <p>Verifica la tua conoscenza delle norme di sicurezza e delle procedure per prevenire le cadute dall'alto in agricoltura.</p>
+
+                <div class="instructions">
+                    <h3>📋 Istruzioni</h3>
+                    <ul>
+                        <li>Il quiz contiene 5 domande a risposta multipla</li>
+                        <li>Leggi attentamente ogni domanda e seleziona la risposta corretta</li>
+                        <li>Riceverai un feedback immediato dopo ogni risposta</li>
+                        <li>Clicca "Continua" per passare alla domanda successiva</li>
+                        <li>Al termine vedrai il tuo punteggio finale</li>
+                    </ul>
+                </div>
+
+                <button class="btn" onclick="startQuiz()">Inizia il Quiz</button>
+            </div>
+
+            <div id="questionScreen" class="question-screen hidden"></div>
+
+            <div id="resultsScreen" class="results-screen hidden">
+                <h2>🎓 Quiz Completato!</h2>
+                <div class="score-display" id="finalScore">0/5</div>
+                <div class="score-label">Risposte Corrette</div>
+                <button class="btn" onclick="location.reload()">Ripeti il Quiz</button>
+                <button class="btn" onclick="window.close()">Torna al Corso</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                
+                question: "A partire da quale altezza dal piano stabile sottostante una superficie è considerata a rischio caduta nell'ambiente agricolo?",
+                answers: [
+                    { text: "1 metro", correct: false },
+                    { text: "2 metri", correct: true },
+                    { text: "3 metri", correct: false },
+                    { text: "5 metri", correct: false }
+                ],
+                feedback: "La soglia critica è di 2 metri dal piano stabile sottostante. Oltre questa altezza sono obbligatorie misure di protezione collettiva o DPI anticaduta conformi alla normativa."
+            },
+            {
+                
+                question: "Dove deve essere posizionato l'anello dorsale dell'imbracatura anticaduta per garantire la massima sicurezza?",
+                answers: [
+                    { text: "All'altezza della vita", correct: false },
+                    { text: "Tra le scapole", correct: true },
+                    { text: "Sulla schiena in basso", correct: false },
+                    { text: "Sul petto", correct: false }
+                ],
+                feedback: "L'anello dorsale deve essere posizionato tra le scapole. Questa posizione garantisce la corretta distribuzione delle forze in caso di caduta e permette l'arresto ottimale."
+            },
+            {
+                
+                question: "Qual è l'angolo di appoggio ottimale per una scala portatile secondo le normative di sicurezza?",
+                answers: [
+                    { text: "60 gradi", correct: false },
+                    { text: "75 gradi", correct: true },
+                    { text: "90 gradi", correct: false },
+                    { text: "45 gradi", correct: false }
+                ],
+                feedback: "L'angolo ottimale è di 75 gradi, che corrisponde a una distanza dalla base pari a un quarto della lunghezza della scala. Questo garantisce stabilità e sicurezza durante l'utilizzo."
+            },
+            {
+                
+                question: "Quale affermazione sui punti di ancoraggio per i DPI anticaduta è CORRETTA?",
+                answers: [
+                    { text: "Possono essere posizionati sotto il livello dei piedi dell'operatore", correct: false },
+                    { text: "Devono sempre trovarsi sopra la posizione di lavoro", correct: true },
+                    { text: "Vanno verificati solo una volta all'anno", correct: false },
+                    { text: "Non necessitano di certificazione di resistenza", correct: false }
+                ],
+                feedback: "Il punto di ancoraggio deve SEMPRE trovarsi sopra la posizione di lavoro per minimizzare il tirante di caduta. Deve inoltre garantire resistenza certificata e essere verificato regolarmente."
+            },
+            {
+                
+                question: "Quale tra questi è un errore GRAVE nell'uso dei DPI anticaduta?",
+                answers: [
+                    { text: "Utilizzare cordini della lunghezza minima necessaria", correct: false },
+                    { text: "Effettuare controlli giornalieri prima dell'uso", correct: false },
+                    { text: "Utilizzare cordini eccessivamente lunghi per maggiore libertà", correct: true },
+                    { text: "Regolare i cosciali per aderire alle cosce", correct: false }
+                ],
+                feedback: "I cordini eccessivamente lunghi aumentano l'altezza di caduta libera e il rischio di impatto con ostacoli durante l'arresto. Bisogna sempre usare la lunghezza minima compatibile con il lavoro."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        function startQuiz() {
+            document.getElementById('introScreen').classList.add('hidden');
+            document.getElementById('progressContainer').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            selectedAnswer = null;
+            const q = questions[currentQuestion];
+            const screen = document.getElementById('questionScreen');
+            screen.classList.remove('hidden');
+            
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Domanda ${currentQuestion + 1} di ${questions.length}`;
+            document.getElementById('scoreText').textContent = `Punteggio: ${score}/${questions.length}`;
+            
+            screen.innerHTML = `
+                <div class="question-header">
+                    
+                    <div class="question-text">${q.question}</div>
+                </div>
+                <div class="answers-container" id="answersContainer">
+                    ${q.answers.map((answer, index) => `
+                        <div class="answer-option" onclick="selectAnswer(${index})">
+                            ${answer.text}
+                        </div>
+                    `).join('')}
+                </div>
+                <div id="feedbackBox"></div>
+                <div class="btn-container">
+                    <button class="btn" id="continueBtn" onclick="nextQuestion()" disabled>Continua</button>
+                </div>
+            `;
+        }
+
+        function selectAnswer(index) {
+            if (selectedAnswer !== null) return;
+            
+            selectedAnswer = index;
+            const q = questions[currentQuestion];
+            const options = document.querySelectorAll('.answer-option');
+            
+            options.forEach((option, i) => {
+                option.classList.add('disabled');
+                if (i === index) {
+                    if (q.answers[i].correct) {
+                        option.classList.add('correct');
+                        score++;
+                        showFeedback(true, q.feedback);
+                    } else {
+                        option.classList.add('incorrect');
+                        showFeedback(false, q.feedback);
+                    }
+                }
+                if (q.answers[i].correct && i !== index) {
+                    option.classList.add('correct');
+                }
+            });
+            
+            document.getElementById('continueBtn').disabled = false;
+            document.getElementById('scoreText').textContent = `Punteggio: ${score}/${questions.length}`;
+        }
+
+        function showFeedback(correct, text) {
+            const feedbackBox = document.getElementById('feedbackBox');
+            feedbackBox.className = `feedback-box ${correct ? 'correct' : 'incorrect'}`;
+            feedbackBox.innerHTML = `<strong>${correct ? '✅ Corretto!' : '❌ Non corretto.'}</strong><br>${text}`;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('questionScreen').classList.add('hidden');
+            document.getElementById('progressContainer').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+            document.getElementById('finalScore').textContent = `${score}/${questions.length}`;
+        }
+    </script>
+</body>
+</html>
